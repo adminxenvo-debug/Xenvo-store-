@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1769e0">
+<title>XENVO STORE - Marketplace Game</title>
+<meta name="description" content="XENVO STORE - Marketplace akun dan item game.">
+<style>
+:root{--blue:#1769e0;--blue2:#0d4fb5;--light:#edf5ff;--text:#17243b;--muted:#75849a;--border:#e7edf5;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f9fc;color:var(--text)}
+button,input,select,textarea{font:inherit}button,a{cursor:pointer}a{text-decoration:none;color:inherit}
+header{background:white;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border)}
+.nav{max-width:1150px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:23px;font-weight:900;color:var(--blue);letter-spacing:-1px}.logo span{color:#17243b}
+.navlinks{display:flex;gap:20px;align-items:center;font-size:13px;font-weight:bold}
+.primary,.contact-top{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:bold}
+.primary:hover,.contact-top:hover{background:var(--blue2)}
+.container{max-width:1150px;margin:auto;padding:25px 20px}
+.hero{background:linear-gradient(120deg,#1769e0,#0b3f98);border-radius:20px;padding:48px 35px;color:white;min-height:245px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
+.hero h1{font-size:36px;margin:0 0 12px;max-width:600px}.hero p{color:#e0ecff;line-height:1.6;max-width:520px}
+.hero button{background:white;color:var(--blue);border:0;border-radius:9px;padding:13px 19px;font-weight:bold}.hero-art{font-size:90px;opacity:.9}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:32px 0 16px}.section-head h2{margin:0;font-size:22px}
+.muted{color:var(--muted);font-size:13px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 35px}
+.benefit{background:white;border:1px solid var(--border);border-radius:12px;padding:17px}.benefit strong{display:block;margin-bottom:6px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.toolbar input,.toolbar select{background:white;border:1px solid var(--border);border-radius:9px;padding:12px;min-width:170px}
+.toolbar input{flex:1}
+.categories{display:flex;gap:8px;overflow:auto;padding:5px 0 15px}
+.cat{border:1px solid var(--border);background:white;border-radius:20px;padding:9px 15px;white-space:nowrap;font-size:12px}
+.cat.active{background:var(--blue);color:white;border-color:var(--blue)}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 25px #17345b12}
+.product-img{height:165px;background:linear-gradient(140deg,#eaf3ff,#d5e7ff);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:cover}.product-symbol{font-size:48px;color:var(--blue);font-weight:900}
+.card-body{padding:14px}.tag{font-size:10px;color:var(--blue);font-weight:bold;background:var(--light);padding:5px 8px;border-radius:20px}
+.card h3{font-size:14px;margin:12px 0 6px}.price{font-size:17px;color:var(--blue);font-weight:900}
+.stock{font-size:11px;color:var(--muted);margin:8px 0 12px}.card button{width:100%;padding:10px}
+.empty{text-align:center;padding:40px;background:white;border-radius:12px;color:var(--muted);grid-column:1/-1}
+footer{background:#102b52;color:white;margin-top:50px;padding:35px 20px}
+.footer-inner{max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:#b9cbe4;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#07162dcc;z-index:30;align-items:center;justify-content:center;padding:15px;overflow:auto}
+.modal.show{display:flex}.modal-box{width:min(570px,100%);max-height:92vh;overflow:auto;background:white;border-radius:16px;padding:22px;position:relative}
+.close{position:absolute;right:15px;top:12px;border:0;background:#edf2f8;border-radius:50%;width:32px;height:32px;font-size:20px}
+.modal h2{margin:5px 35px 15px 0}.field{margin:12px 0}
+.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:white}
+.field textarea{resize:vertical}.admin-actions{display:flex;gap:7px;flex-wrap:wrap}
+.admin-actions button{padding:8px 10px;border:0;border-radius:7px;background:var(--light);color:var(--blue);font-weight:bold;font-size:12px}
+.admin-product{border:1px solid var(--border);padding:12px;border-radius:10px;margin:9px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.admin-product strong{font-size:13px}.admin-product small{display:block;color:var(--muted);margin-top:5px}
+.notice{font-size:12px;color:var(--muted);line-height:1.5}.tabs{display:flex;gap:7px;margin:12px 0 18px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--border);background:white;border-radius:8px;padding:9px 12px;font-size:12px}
+.tabs button.active{background:var(--blue);color:white}.banner-preview{background:linear-gradient(120deg,#1769e0,#0b3f98);color:white;border-radius:12px;padding:20px;margin-bottom:15px}
+#message{font-size:12px;margin-top:10px}.hidden{display:none!important}
+@media(max-width:800px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.hero h1{font-size:29px}.hero-art{font-size:65px}}
+@media(max-width:600px){.nav{padding:12px 14px}.navlinks{gap:9px;font-size:11px}.navlinks a:not(.contact-top){display:none}.logo{font-size:20px}.container{padding:18px 14px}.hero{padding:28px 22px;min-height:210px}.hero h1{font-size:26px}.hero-art{font-size:48px}.benefits{grid-template-columns:1fr}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-img{height:130px}.card-body{padding:11px}.card h3{font-size:12px}.price{font-size:15px}.toolbar input,.toolbar select{min-width:100%;width:100%}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="#">XENVO <span>STORE</span></a>
+<nav class="navlinks"><a href="#home">Beranda</a><a href="#catalog">Produk</a><a href="#contact">Kontak</a><button class="contact-top" onclick="openAdmin()">Admin</button></nav>
+</div></header>
+
+<main class="container" id="home">
+<section class="hero"><div>
+<div style="font-size:11px;font-weight:bold;letter-spacing:2px;color:#d5e6ff">WELCOME TO XENVO STORE</div>
+<h1 id="heroTitle">Temukan Akun &amp; Item Game Favoritmu</h1>
+<p id="heroDescription">Marketplace pilihan untuk menemukan berbagai akun dan item game. Pilih produk favoritmu dengan mudah.</p>
+<button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Jelajahi Produk →</button>
+</div><div class="hero-art">🎮</div></section>
+
+<div class="benefits">
+<div class="benefit"><strong>🛒 Banyak Pilihan</strong><span class="muted">Temukan produk game favorit.</span></div>
+<div class="benefit"><strong>⚡ Pemesanan Mudah</strong><span class="muted">Hubungi penjual secara langsung.</span></div>
+<div class="benefit"><strong>💙 XENVO STORE</strong><span class="muted">Belanja dengan informasi produk yang jelas.</span></div>
+</div>
+
+<section id="catalog">
+<div class="section-head"><div><h2>Katalog Produk</h2><p class="muted">Pilih produk yang kamu inginkan.</p></div><span class="muted" id="productCount">0 produk</span></div>
+<div class="toolbar"><input id="search" placeholder="Cari nama produk atau game..." oninput="renderProducts()">
+<select id="sort" onchange="renderProducts()"><option value="new">Terbaru</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option></select></div>
+<div class="categories" id="categories">
+<button class="cat active" data-cat="Semua" onclick="setCategory('Semua',this)">Semua</button>
+<button class="cat" data-cat="Akun Game" onclick="setCategory('Akun Game',this)">Akun Game</button>
+<button class="cat" data-cat="Item Game" onclick="setCategory('Item Game',this)">Item Game</button>
+<button class="cat" data-cat="Mobile Legends" onclick="setCategory('Mobile Legends',this)">Mobile Legends</button>
+<button class="cat" data-cat="Free Fire" onclick="setCategory('Free Fire',this)">Free Fire</button>
+<button class="cat" data-cat="Roblox" onclick="setCategory('Roblox',this)">Roblox</button>
+</div>
+<div class="products" id="products"><div class="empty">Belum ada produk. Admin dapat menambahkan produk.</div></div>
+</section>
+</main>
+
+<footer id="contact"><div class="footer-inner">
+<div><div class="logo" style="color:white">XENVO STORE</div><p>Marketplace akun dan item game.</p></div>
+<div><strong>Hubungi Kami</strong><p>WhatsApp: <span id="waDisplay">6285189936166</span></p><p>Telegram: <span id="telegramDisplay">@xenvoreal</span></p></div>
+<div><strong>Informasi</strong><p>Periksa deskripsi dan stok sebelum memesan.</p></div>
+</div><p style="text-align:center;margin-top:25px">© 2026 XENVO STORE. All rights reserved.</p></footer>
+
+<div class="modal" id="detailModal" onclick="if(event.target===this)closeDetail()"><div class="modal-box">
+<button class="close" onclick="closeDetail()">×</button><div class="product-img" id="detailImage" style="height:210px;border-radius:10px;margin-bottom:15px"><span class="product-symbol">X</span></div>
+<span class="tag" id="detailCategory"></span><h2 id="detailName"></h2><p class="muted" id="detailGame"></p>
+<p id="detailDescription" style="line-height:1.6;font-size:14px"></p><div class="price" id="detailPrice"></div><p class="stock" id="detailStock"></p>
+<div style="display:flex;gap:9px;margin-top:15px"><a id="waOrder" class="primary" target="_blank" rel="noopener" style="text-align:center;flex:1">Pesan WhatsApp</a><a id="telegramOrder" href="https://t.me/xenvoreal" class="primary" target="_blank" rel="noopener" style="background:#229ed9;text-align:center;flex:1">Telegram</a></div>
+</div></div>
+
+<div class="modal" id="adminModal" onclick="if(event.target===this)closeAdmin()"><div class="modal-box">
+<button class="close" onclick="closeAdmin()">×</button>
+<div id="loginArea"><h2>Admin XENVO STORE</h2><p class="muted">Masuk untuk mengelola toko.</p>
+<form id="loginForm"><div class="field"><label>Password Admin</label><input id="adminPassword" type="password" placeholder="Masukkan password" required></div><button class="primary" style="width:100%">Masuk Admin</button></form><p id="loginMessage"></p>
+<p class="notice">Versi demo statis: password admin diatur di kode HTML. Jangan gunakan untuk mengelola transaksi atau data rahasia.</p></div>
+
+<div id="dashboard" class="hidden"><h2>Dashboard Admin</h2>
+<div class="tabs"><button class="active" onclick="adminTab('productTab',this)">Produk</button><button onclick="adminTab('bannerTab',this)">Banner &amp; Kontak</button><button onclick="adminLogout()">Keluar</button></div>
+<section id="productTab"><h3>Tambah / Edit Produk</h3>
+<form id="productForm">
+<input type="hidden" id="editId">
+<div class="field"><label>Nama Produk</label><input id="pName" required></div>
+<div class="field"><label>Nama Game</label><input id="pGame" placeholder="Mobile Legends" required></div>
+<div class="field"><label>Kategori</label><select id="pCategory"><option>Akun Game</option><option>Item Game</option><option>Mobile Legends</option><option>Free Fire</option><option>Roblox</option></select></div>
+<div class="field"><label>Harga (Rupiah)</label><input id="pPrice" type="number" min="0" required></div>
+<div class="field"><label>Stok</label><input id="pStock" type="number" min="0" value="1"></div>
+<div class="field"><label>Deskripsi</label><textarea id="pDescription" rows="3"></textarea></div>
+<div class="field"><label>Upload Gambar (maksimal 1 MB)</label><input id="pImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></div>
+<input type="hidden" id="pImage">
+<div class="field"><label>Gaya produk</label><select id="pClass"><option value="default">Default</option><option value="ml">Mobile Legends</option><option value="ff">Free Fire</option><option value="roblox">Roblox</option><option value="item">Item Game</option></select></div>
+<button class="primary" id="saveProduct" style="width:100%">Simpan Produk</button>
+<button type="button" onclick="resetProductForm()" style="width:100%;padding:10px;margin-top:8px;border:1px solid var(--border);border-radius:8px;background:white">Kosongkan Form</button>
+</form><p id="productMessage"></p><h3 style="margin-top:25px">Daftar Produk</h3><div id="adminProducts"></div>
+</section>
+<section id="bannerTab" class="hidden"><h3>Pengaturan Banner &amp; Kontak</h3><div class="field"><label>Judul banner</label><input id="bTitle"></div><div class="field"><label>Deskripsi banner</label><textarea id="bDescription" rows="3"></textarea></div><div class="field"><label>Nomor WhatsApp (format internasional, tanpa +)</label><input id="bWhatsApp"></div><div class="field"><label>Username Telegram (contoh @xenvoreal)</label><input id="bTelegram"></div><button class="primary" onclick="saveSettings()" style="width:100%">Simpan Pengaturan</button><p id="bannerMessage"></p></section>
+</div></div></div>
+
+<script>
+/* DEMO FRONT-END STATIS. Untuk toko sungguhan, gunakan backend dan database yang aman. */
+const ADMIN_PASSWORD = "ganti-password-ini";
+const DEFAULT_WA = "6285189936166";
+const DEFAULT_TELEGRAM = "@xenvoreal";
+const $ = id => document.getElementById(id);
+const rupiah = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0);
+let products = [];
+let activeCategory = "Semua";
+let settings = {title:"Temukan Akun & Item Game Favoritmu",description:"Marketplace pilihan untuk menemukan berbagai akun dan item game. Pilih produk favoritmu dengan mudah.",whatsapp:DEFAULT_WA,telegram:DEFAULT_TELEGRAM};
+
+function readStore(){
+ try{products=JSON.parse(localStorage.getItem("xenvo_products")||"[]")}catch(e){products=[]}
+ try{settings={...settings,...JSON.parse(localStorage.getItem("xenvo_settings")||"{}")}}catch(e){}
+}
+function saveProducts(){localStorage.setItem("xenvo_products",JSON.stringify(products))}
+function saveSettingsData(){localStorage.setItem("xenvo_settings",JSON.stringify(settings))}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function imageHTML(src){if(!src)return '<span class="product-symbol">X</span>';return `<img src="${escapeHTML(src)}" alt="Gambar produk" onerror="this.outerHTML='<span class=&quot;product-symbol&quot;>X</span>'">`}
+function renderProducts(){
+ const query=$("search").value.toLowerCase().trim();
+ let list=products.filter(p=>{
+  const matchText=(p.name+" "+p.game+" "+p.category).toLowerCase().includes(query);
+  const matchCategory=activeCategory==="Semua"||p.category===activeCategory||p.game===activeCategory;
+  return matchText&&matchCategory;
+ });
+ if($("sort").value==="low")list.sort((a,b)=>Number(a.price)-Number(b.price));
+ if($("sort").value==="high")list.sort((a,b)=>Number(b.price)-Number(a.price));
+ $("productCount").textContent=list.length+" produk";
+ if(!list.length){$("products").innerHTML='<div class="empty">Belum ada produk yang cocok.</div>';return}
+ $("products").innerHTML=list.map(p=>`<article class="card"><div class="product-img">${imageHTML(p.image)}</div><div class="card-body"><span class="tag">${escapeHTML(p.category||"Game")}</span><h3>${escapeHTML(p.name)}</h3><div class="price">${rupiah(p.price)}</div><div class="stock">Stok: ${Number(p.stock)||0} · ${escapeHTML(p.game)}</div><button class="primary" onclick="showDetail('${encodeURIComponent(p.id)}')">Lihat Detail</button></div></article>`).join("");
+}
+function setCategory(category,button){activeCategory=category;document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderProducts()}
+function showDetail(encodedId){
+ const p=products.find(x=>String(x.id)===decodeURIComponent(encodedId));if(!p)return;
+ $("detailImage").innerHTML=imageHTML(p.image);$("detailCategory").textContent=p.category||"Game";$("detailName").textContent=p.name;$("detailGame").textContent=p.game||"";
+ $("detailDescription").textContent=p.description||"Tidak ada deskripsi.";$("detailPrice").textContent=rupiah(p.price);$("detailStock").textContent="Stok tersedia: "+(Number(p.stock)||0);
+ const msg=`Halo XENVO STORE, saya ingin bertanya tentang produk: ${p.name}. Harga: ${rupiah(p.price)}.`;
+ $("waOrder").href="https://wa.me/"+settings.whatsapp+"?text="+encodeURIComponent(msg);
+ $("telegramOrder").href="https://t.me/"+settings.telegram.replace(/^@/,"");
+ $("detailModal").classList.add("show");
+}
+function closeDetail(){$("detailModal").classList.remove("show")}
+function openAdmin(){$("adminModal").classList.add("show");$("loginMessage").textContent="";$("loginArea").classList.remove("hidden");$("dashboard").classList.add("hidden")}
+function closeAdmin(){$("adminModal").classList.remove("show")}
+$("loginForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if($("adminPassword").value===ADMIN_PASSWORD){$("adminPassword").value="";$("loginArea").classList.add("hidden");$("dashboard").classList.remove("hidden");loadAdminProducts();loadSettingsForm();$("loginMessage").textContent=""}
+ else $("loginMessage").textContent="Password salah.";
+});
+function adminLogout(){$("dashboard").classList.add("hidden");$("loginArea").classList.remove("hidden");$("loginMessage").textContent="Kamu sudah keluar."}
+function adminTab(tab,button){["productTab","bannerTab"].forEach(id=>$(id).classList.toggle("hidden",id!==tab));document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));button.classList.add("active")}
+function loadAdminProducts(){
+ if(!products.length){$("adminProducts").innerHTML='<p class="notice">Belum ada produk. Tambahkan produk melalui formulir.</p>';return}
+ $("adminProducts").innerHTML=products.map(p=>`<div class="admin-product"><div><strong>${escapeHTML(p.name)}</strong><small>${rupiah(p.price)} · Stok ${Number(p.stock)||0}</small></div><div class="admin-actions"><button onclick="editProduct('${encodeURIComponent(p.id)}')">Edit</button><button onclick="deleteProduct('${encodeURIComponent(p.id)}')">Hapus</button></div></div>`).join("");
+}
+function editProduct(encodedId){
+ const p=products.find(x=>String(x.id)===decodeURIComponent(encodedId));if(!p)return;
+ $("editId").value=p.id;$("pName").value=p.name;$("pGame").value=p.game;$("pCategory").value=p.category;$("pPrice").value=p.price;$("pStock").value=p.stock;$("pDescription").value=p.description||"";$("pImage").value=p.image||"";$("pClass").value=p.cls||"default";
+ $("productMessage").textContent="Mode edit produk: "+p.name;window.scrollTo({top:0,behavior:"smooth"});
+}
+function deleteProduct(encodedId){
+ const id=decodeURIComponent(encodedId);if(!confirm("Hapus produk ini?"))return;
+ products=products.filter(p=>String(p.id)!==id);saveProducts();renderProducts();loadAdminProducts();resetProductForm();
+}
+function resetProductForm(){$("productForm").reset();$("editId").value="";$("pImage").value="";$("productMessage").textContent=""}
+function fileToDataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Gagal membaca gambar."));reader.readAsDataURL(file)})}
+$("productForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=$("saveProduct");btn.disabled=true;btn.textContent="Menyimpan...";
+ try{
+  let image=$("pImage").value;const file=$("pImageFile").files[0];
+  if(file){if(file.size>1024*1024)throw new Error("Ukuran gambar maksimal 1 MB untuk penyimpanan browser.");image=await fileToDataURL(file)}
+  const id=$("editId").value||String(Date.now());
+  const payload={id,name:$("pName").value.trim(),game:$("pGame").value.trim(),category:$("pCategory").value,price:Number($("pPrice").value),stock:Number($("pStock").value),description:$("pDescription").value.trim(),image,cls:$("pClass").value};
+  if(!payload.name||!payload.game)throw new Error("Lengkapi nama produk dan nama game.");
+  const index=products.findIndex(p=>String(p.id)===String(id));if(index>=0)products[index]=payload;else products.unshift(payload);
+  saveProducts();renderProducts();loadAdminProducts();resetProductForm();$("productMessage").textContent="Produk berhasil disimpan di browser ini.";
+ }catch(err){$("productMessage").textContent=err.message}
+ finally{btn.disabled=false;btn.textContent="Simpan Produk"}
+});
+function loadSettingsForm(){$("bTitle").value=settings.title;$("bDescription").value=settings.description;$("bWhatsApp").value=settings.whatsapp;$("bTelegram").value=settings.telegram}
+function saveSettings(){
+ settings={title:$("bTitle").value.trim()||settings.title,description:$("bDescription").value.trim(),whatsapp:$("bWhatsApp").value.replace(/\D/g,""),telegram:$("bTelegram").value.trim().replace(/^@/,"@")};
+ saveSettingsData();applySettings();$("bannerMessage").textContent="Pengaturan tersimpan di browser ini.";
+}
+function applySettings(){$("heroTitle").textContent=settings.title;$("heroDescription").textContent=settings.description;$("waDisplay").textContent=settings.whatsapp;$("telegramDisplay").textContent=settings.telegram}
+readStore();applySettings();renderProducts();
+</script>
+</body>
+</html>
